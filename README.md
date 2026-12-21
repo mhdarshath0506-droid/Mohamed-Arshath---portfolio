@@ -1,0 +1,33 @@
+# Semantic HTML5 Portfolio
+
+## Pages
+- `index.html` — Home
+- `about.html` — About and skills
+- `projects.html` — Project cards
+- `contact.html` — Accessible contact form
+
+## Run locally
+Open `index.html` in a browser. No build tools are required.
+
+## Before submitting
+1. Replace `Mohamed Arshath` and `YN` with your own name and initials.
+2. Update the About page with accurate information.
+3. Replace sample project descriptions with your real work.
+4. Add your real GitHub / live-demo links if available.
+5. The contact form currently validates fields in the browser only. Connect a backend or form service if messages must actually be delivered.
+
+## Accessibility features
+- Semantic `header`, `nav`, `main`, `section`, `article`, `aside`, and `footer` landmarks
+- Skip link to main content
+- Descriptive page titles and meta descriptions
+- Visible keyboard focus indicators
+- Properly associated form labels and native validation
+- `aria-current`, navigation labels, and live status feedback
+- Responsive layout and reduced-motion preference support
+
+
+GitHub profile: https://github.com/mhdarshath0506-droid
+
+Email: mhdarshath0506@gmail.com
+
+Visual effects: gradient backgrounds, sticky blurred navigation, subtle entrance animations, hover lift effects, animated avatar highlight, and accessible reduced-motion support.
