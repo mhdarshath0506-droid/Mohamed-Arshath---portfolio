@@ -276,3 +276,182 @@ body {
   .about-panel, .info-panel, .contact-form, .project-top, .project-top strong,
   .skill-list li, .tag-list li, .text-link span { transition: none !important; }
 }
+
+
+/* Advanced CSS3 & Responsive Architecture */
+:root {
+  --ink: #172033;
+  --muted: #657087;
+  --paper: #f7f8fc;
+  --surface: #ffffff;
+  --accent: #315ee8;
+  --accent-dark: #2148bd;
+  --line: #e5e9f2;
+  --mint: #28b58e;
+}
+
+/* Mobile-first layout defaults */
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .8rem;
+  padding-block: .9rem;
+}
+.primary-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+.hero, .about-layout, .contact-layout, .feature-grid, .project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+}
+.hero { padding-block: 3.5rem; }
+.feature-grid, .project-grid { gap: 1rem; }
+.cta, .footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.page-content { padding-block: 3rem; }
+
+/* Small interactive details */
+.button, .feature-card, .project-card, .hero-card, .theme-toggle {
+  transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease;
+}
+.button:hover { transform: translateY(-2px); }
+.feature-card:hover, .project-card:hover, .hero-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 48px rgba(27, 42, 76, .12);
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 40px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.theme-toggle:hover { transform: translateY(-2px); border-color: var(--accent); }
+.theme-toggle span:first-child { color: var(--accent); font-size: 1.1rem; }
+
+/* Tablet */
+@media (min-width: 600px) {
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .feature-grid, .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cta, .footer-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hero { padding-block: 4.5rem; }
+}
+
+/* Desktop */
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr);
+    gap: 4rem;
+    padding-block: clamp(5rem, 9vw, 8rem);
+  }
+  .about-layout { grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); }
+  .contact-layout { grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr); }
+  .feature-grid, .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .page-content { padding-block: 4.5rem 5rem; }
+}
+@media (min-width: 1200px) {
+  .container { width: min(1120px, calc(100% - 3rem)); }
+}
+
+/* Theme values are controlled by one data attribute on the root element. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf2ff;
+  --muted: #aab5ca;
+  --paper: #0c1220;
+  --surface: #151e30;
+  --accent: #8ba8ff;
+  --accent-dark: #a9bcff;
+  --line: #2a3650;
+  --mint: #58d6b0;
+}
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(91,126,238,.12), transparent 27rem),
+    radial-gradient(circle at 88% 30%, rgba(40,181,142,.08), transparent 24rem),
+    var(--paper);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .hero-card,
+:root[data-theme="dark"] .feature-card,
+:root[data-theme="dark"] .about-panel,
+:root[data-theme="dark"] .info-panel,
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .contact-form,
+:root[data-theme="dark"] .theme-toggle {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .site-footer { background: #10192a; border-color: var(--line); }
+:root[data-theme="dark"] .primary-nav a:hover,
+:root[data-theme="dark"] .primary-nav a[aria-current="page"] { background: #202d49; }
+:root[data-theme="dark"] .button-secondary,
+:root[data-theme="dark"] .button-light {
+  background: #1a263d;
+  color: var(--ink);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .form-field input,
+:root[data-theme="dark"] .form-field textarea {
+  background: #10192a;
+  color: var(--ink);
+  border-color: #3a4965;
+}
+:root[data-theme="dark"] .cta { background: linear-gradient(120deg, #10192a, #1b2a47); }
+:root[data-theme="dark"] .avatar { background: #26395f; }
+
+/* Respect visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Dark-mode contrast fix: skill and project tags must not stay white-on-white. */
+:root[data-theme="dark"] .skill-list li,
+:root[data-theme="dark"] .tag-list li {
+  background: #202d49;
+  color: #edf2ff;
+  border-color: #3a4965;
+}
+:root[data-theme="dark"] .skill-list li:hover,
+:root[data-theme="dark"] .tag-list li:hover {
+  background: #2a3b5e;
+  color: #ffffff;
+  border-color: #6f91ef;
+}
+:root[data-theme="dark"] .project-card .tag-list li {
+  background: #202d49;
+  color: #edf2ff;
+}

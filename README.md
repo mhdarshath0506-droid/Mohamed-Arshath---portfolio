@@ -31,3 +31,15 @@ GitHub profile: https://github.com/mhdarshath0506-droid
 Email: mhdarshath0506@gmail.com
 
 Visual effects: gradient backgrounds, sticky blurred navigation, subtle entrance animations, hover lift effects, animated avatar highlight, and accessible reduced-motion support.
+
+
+## Advanced CSS3 & Responsive Architecture
+- CSS Grid for responsive two-dimensional page layouts
+- Flexbox for navigation, buttons, and component alignment
+- Mobile-first breakpoints for phones, tablets, and desktops
+- CSS custom properties for reusable theme colours
+- Functional accessible light/dark mode toggle with saved preference
+- Hover transitions and reduced-motion accessibility support
+
+## Update and publish
+Upload the contents of this folder to the existing GitHub repository, replacing the previous versions of the files. Keep the folder structure unchanged.
