@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A responsive task manager built by Mohamed Arshath using semantic HTML, CSS Grid, and JavaScript.">
+  <meta name="theme-color" content="#0c1220">
+  <title>Task Manager | Mohamed Arshath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/todo.css">
+  <script src="assets/script.js" defer></script>
+  <script src="assets/todo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Mohamed Arshath home">MA<span>.</span></a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="todo.html" aria-current="page">Task App</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme"><span aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button>
+    </div>
+  </header>
+
+  <main id="main" class="todo-main">
+    <section class="todo-intro container" aria-labelledby="page-title">
+      <p class="eyebrow">JAVASCRIPT • STATE MANAGEMENT</p>
+      <h1 id="page-title">Make room for <span>what matters.</span></h1>
+      <p class="todo-lead">A simple, focused space to plan your day. Add tasks, keep track of progress, and pick up right where you left off.</p>
+    </section>
+
+    <section class="todo-shell container" aria-label="Task manager">
+      <div class="todo-topline">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h2>My tasks</h2>
+        </div>
+        <p class="date-label" id="today-label"></p>
+      </div>
+
+      <form class="task-form" id="task-form">
+        <label class="visually-hidden" for="task-input">New task</label>
+        <input id="task-input" name="task" type="text" maxlength="120" placeholder="What needs to get done?" autocomplete="off" required>
+        <button class="add-task-button" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+      </form>
+
+      <div class="task-summary" aria-live="polite">
+        <div><strong id="remaining-count">0</strong><span> remaining</span></div>
+        <div class="progress-track" role="progressbar" id="task-progress" aria-label="Completed tasks" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+        <div><strong id="completed-count">0</strong><span> completed</span></div>
+      </div>
+
+      <div class="task-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filter tasks">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All <span id="all-count">0</span></button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active <span id="active-count">0</span></button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed <span id="done-count">0</span></button>
+        </div>
+        <button class="clear-button" id="clear-completed" type="button">Clear completed</button>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon" aria-hidden="true">✦</span>
+        <h3 id="empty-title">A fresh start.</h3>
+        <p id="empty-message">Add your first task above and make today count.</p>
+      </div>
+      <p class="storage-note"><span aria-hidden="true">↻</span> Your tasks are saved automatically in this browser.</p>
+      <p class="sr-status" id="sr-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Mohamed Arshath</p>
+      <a href="index.html">Back to portfolio ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

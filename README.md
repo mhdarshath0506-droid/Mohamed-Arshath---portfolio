@@ -43,3 +43,15 @@ Visual effects: gradient backgrounds, sticky blurred navigation, subtle entrance
 
 ## Update and publish
 Upload the contents of this folder to the existing GitHub repository, replacing the previous versions of the files. Keep the folder structure unchanged.
+
+
+## JavaScript Logic & State Management — Task Manager
+A responsive to-do application is available at `todo.html`.
+- Create, read, update, and delete tasks
+- Automatically persists tasks with `window.localStorage`
+- Filter tasks by All, Active, and Completed
+- Delegated event listeners for task actions
+- Live progress summary and accessible status announcements
+- Responsive layout and compatibility with the portfolio light/dark theme
+
+Open `todo.html` locally or publish it with the rest of the repository using GitHub Pages.
